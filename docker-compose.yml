@@ -1,0 +1,72 @@
+services:
+  
+  # Django Backend
+  django_backend:
+    build:
+      context: ./Django
+      dockerfile: Dockerfile
+    container_name: django_backend
+    volumes:
+      - ./Django:/app
+      - ./Database:/app/database
+    ports:
+      - "8000:8000"
+    networks:
+      - django_network
+
+  # Admin System 
+  admin_system:
+    build:
+      context: ./React/Admin System
+      dockerfile: Dockerfile
+    container_name: admin_system
+    volumes:
+      - ./React/Admin System:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - django_backend
+    networks:
+      - django_network
+
+  
+  # Flask Backend
+  flask_backend:
+    build:
+      context: ./Flask
+      dockerfile: Dockerfile
+    container_name: flask_backend
+    volumes:
+      - ./Flask:/app
+      - ./Database:/app/database
+    ports:
+      - "5000:5000"
+    networks:
+      - flask_network
+
+  # System 
+  system_frontend:
+    build:
+      context: ./React/System
+      dockerfile: Dockerfile
+    container_name: system_frontend
+    volumes:
+      - ./React/System:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    depends_on:
+      - flask_backend
+    networks:
+      - flask_network
+
+networks:
+  django_network:
+    driver: bridge
+  flask_network:
+    driver: bridge

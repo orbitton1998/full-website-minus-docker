@@ -1,0 +1,218 @@
+/* Page Not Found Styles */
+
+.page-not-found {
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #1c03ff, #e0e7ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.container {
+  max-width: 42rem;
+  width: 100%;
+  text-align: center;
+}
+
+/* Illustration */
+.illustration {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+}
+
+.cloud-1 {
+  top: 2.5rem;
+  left: 2.5rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.cloud-2 {
+  top: 5rem;
+  right: 2.5rem;
+  animation: float-delayed 4s ease-in-out infinite;
+}
+
+/* Airplane */
+.airplane {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.airplane:hover {
+  transform: scale(1.1);
+}
+
+.airplane-svg {
+  margin: 0 auto;
+}
+
+/* Propeller animation */
+.propeller {
+  transform-origin: 100px 140px;
+  animation: spin 0.5s linear infinite;
+}
+
+/* Question marks */
+.question-mark {
+  font-weight: bold;
+}
+
+.qm-1 {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.qm-2 {
+  animation: bounce-delayed 2s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.qm-3 {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Error Code */
+.error-code {
+  font-size: 6rem;
+  font-weight: bold;
+  color: #4f46e5;
+  margin-bottom: 1rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Error Title */
+.error-title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+/* Error Message */
+.error-message {
+  font-size: 1.125rem;
+  color: #4b5563;
+  margin-bottom: 2rem;
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Button Container */
+.button-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Home Button */
+.home-button {
+  padding: 0.75rem 2rem;
+  background-color: #4f46e5;
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.home-button:hover {
+  background-color: #4338ca;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  transform: translateY(-0.25rem);
+}
+
+/* Fun Fact */
+.fun-fact {
+  margin-top: 3rem;
+  font-size: 0.875rem;
+  color: #01143a;
+  font-style: italic;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bounce-delayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .error-code {
+    font-size: 4rem;
+  }
+
+  .error-title {
+    font-size: 1.5rem;
+  }
+
+  .error-message {
+    font-size: 1rem;
+  }
+
+  .cloud-1 {
+    left: 1rem;
+  }
+
+  .cloud-2 {
+    right: 1rem;
+  }
+}

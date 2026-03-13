@@ -1,0 +1,641 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden; /* Prevents horizontal scroll */
+  margin: 0;
+  padding: 0;
+}
+
+.vacations-page {
+  min-height: 100vh;
+  background: #69c5fa;
+  padding: 20px;
+  width: 100%; /* Keep at 100%, not 102% */
+  margin: 0; /* Add this */
+  box-sizing: border-box;
+}
+
+.vacations-page {
+  min-height: 100vh;
+  background: #69c5fa;
+  padding: 20px;
+  width: 100%; /* Changed from 102% - this was causing horizontal scroll */
+  box-sizing: border-box; /* Added to include padding in width calculation */
+}
+
+.vacations-header {
+  max-width: 1200px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.user-info h1 {
+  color: #2c3e50;
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+}
+
+
+
+.user-info p {
+  margin: 0 0 5px 0;
+  color: black !important ;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.user-info .role-text {
+  margin: 0 0 5px 0 !important;
+  color: #000 !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+}
+
+
+.logout-btn {
+  padding: 12px 24px;
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s;
+  width: fit-content;
+  margin : auto;
+  
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+}
+
+.header-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.role-toggle {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap; /* Added for mobile wrapping */
+}
+
+.role-toggle button {
+  padding: 10px 20px;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  white-space: nowrap; /* Prevents text wrapping inside buttons */
+}
+
+.role-toggle button.active {
+  background: #667eea;
+  color: white;
+}
+
+.role-toggle button:hover {
+  background: #667eea;
+  color: white;
+}
+
+.add-btn {
+  padding: 10px 20px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.add-btn:hover {
+  background: #229954;
+}
+
+/* Results info */
+.results-info {
+  max-width: 1400px;
+  margin: 0 auto 20px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* No vacations message */
+.no-vacations {
+  text-align: center;
+  padding: 40px;
+  background: white;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.no-vacations p {
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+/* Loading state */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #69c5fa;
+}
+
+.loading-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-container p {
+  margin-top: 20px;
+  color: #2c3e50;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.vacations-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3 , 1fr) ;
+  gap: 20px;
+}
+
+.vacation-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.vacation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.vacation-image {
+  position: relative;
+  width: 100%;
+  height: 250px; /* Increased from 200px for better visibility */
+  overflow: hidden;
+}
+
+.vacation-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Destination title overlay on image */
+.destination-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 30px 15px 10px;
+}
+
+.destination-overlay h3 {
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  word-wrap: break-word; /* Prevents long text from overflowing */
+}
+
+/* Admin Edit/Delete buttons overlay */
+.admin-overlay-buttons {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap; /* Added for mobile */
+}
+
+.overlay-edit-btn,
+.overlay-delete-btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+}
+
+.overlay-edit-btn {
+  background: white;
+  color: #3498db;
+}
+
+.overlay-edit-btn:hover {
+  background: #3498db;
+  color: white;
+}
+
+.overlay-delete-btn {
+  background: white;
+  color: #e74c3c;
+}
+
+.overlay-delete-btn:hover {
+  background: #e74c3c;
+  color: white;
+}
+
+/* Like button overlay for users */
+.like-btn-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.like-btn-overlay:hover {
+  transform: scale(1.1);
+}
+
+.like-btn-overlay.liked {
+  background: #ff4757;
+}
+
+.vacation-content {
+  padding: 15px;
+  background: #5992bd;
+  flex-grow: 1 ;
+  display: flex ;
+  flex-direction: column;
+}
+
+.date-likes-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 10px; /* Added for better spacing */
+}
+
+/* Date range */
+.date-range {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 500;
+  flex: 1; /* Allows it to wrap on small screens */
+}
+
+.likes-count {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 14px;
+  white-space: nowrap; /* Prevents likes count from wrapping */
+}
+
+/* Description */
+.description {
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  text-align: justify;
+  word-wrap: break-word;
+  flex-grow: 1; 
+}
+
+/* Price button */
+.price-btn {
+  width: 100%;
+  padding: 12px;
+  background: #0099ff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: auto ;
+}
+
+.price-btn:hover {
+  background: #0077cc;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.cancel-btn {
+  background: #95a5a6;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #7f8c8d;
+}
+
+.save-btn {
+  background: #667eea;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #5568d3;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Tablet (1024px and below) */
+@media (max-width: 1024px) {
+  .vacations-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .user-info h1 {
+    font-size: 28px;
+  }
+}
+
+/* Mobile (768px and below) */
+@media (max-width: 768px) {
+  .vacations-page {
+    padding: 10px;
+  }
+
+  .vacations-header {
+    flex-direction: column;
+    align-items: stretch; /* Changed from flex-start */
+    gap: 15px;
+  }
+
+  .user-info h1 {
+    font-size: 24px;
+  }
+
+  .user-info {
+    align-items: flex-start;
+  }
+
+  .logout-btn {
+    width: 100%;
+  }
+
+  .header-controls {
+    width: 100%;
+  }
+
+  .role-toggle {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .role-toggle button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .vacations-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .vacation-image {
+    height: 200px; /* Slightly smaller on mobile */
+  }
+
+  .destination-overlay h3 {
+    font-size: 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-content h2 {
+    font-size: 20px;
+  }
+}
+
+/* Small Mobile (480px and below) */
+@media (max-width: 480px) {
+  .user-info h1 {
+    font-size: 20px;
+  }
+
+  .vacation-image {
+    height: 180px;
+  }
+
+  .destination-overlay h3 {
+    font-size: 16px;
+  }
+
+  .admin-overlay-buttons {
+    top: 5px;
+    right: 5px;
+    gap: 5px;
+  }
+
+  .overlay-edit-btn,
+  .overlay-delete-btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .like-btn-overlay {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .date-range {
+    font-size: 12px;
+  }
+
+  .likes-count {
+    font-size: 12px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .price-btn {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-content {
+    padding: 15px;
+  }
+}
+
+/* Extra Small (360px and below) */
+@media (max-width: 360px) {
+  .vacations-page {
+    padding: 5px;
+  }
+
+  .vacations-grid {
+    gap: 10px;
+  }
+
+  .vacation-image {
+    height: 150px;
+  }
+
+  .role-toggle button {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+}
